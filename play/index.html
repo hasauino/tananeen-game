@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tananeen · تنانين</title>
+<meta name="theme-color" content="#1f8fe0">
+<link rel="icon" href="../assets/icon.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1f8fe0; overscroll-behavior: none; }
+  canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: 0; touch-action: none; }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; padding: 24px; background: #1f8fe0; color: #fff; font: 600 18px/1.5 system-ui, sans-serif; text-align: center; }
+  #loading img { width: 180px; height: 180px; }
+  progress { appearance: none; width: min(320px, 70vw); height: 18px; border: 0; border-radius: 9px; overflow: hidden; background: #0f5fae; }
+  progress::-webkit-progress-bar { background: #0f5fae; }
+  progress::-webkit-progress-value { background: #ffcd38; }
+  progress::-moz-progress-bar { background: #ffcd38; }
+  #problem { max-width: 40ch; margin: 0; }
+  #problem a { color: inherit; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loading">
+  <img src="../assets/yellow.webp" alt="">
+  <progress max="1" value="0" aria-label="Loading"></progress>
+  <p id="problem" hidden></p>
+</div>
+<script>
+  const canvas = document.querySelector("canvas"), loading = document.querySelector("#loading"), bar = document.querySelector("progress"), problem = document.querySelector("#problem");
+
+  function fail(detail) {
+    console.error(detail);
+    // Right after an update this page can still be the old one: load it again, once.
+    try { if (!sessionStorage.retried) { sessionStorage.retried = 1; location.reload(); return; } } catch { }
+    bar.hidden = true;
+    problem.hidden = false;
+    const de = navigator.language.startsWith("de"), ar = navigator.language.startsWith("ar");
+    problem.dir = ar ? "rtl" : "ltr";
+    problem.innerHTML = ar ? 'تعذّر تشغيل اللعبة في هذا المتصفح. حدّث المتصفح أو جرّب غيره. <a href="../">رجوع</a>'
+      : de ? 'Das Spiel startet in diesem Browser nicht. Aktualisiere ihn oder nimm einen anderen. <a href="../">Zurück</a>'
+      : 'The game could not start in this browser. Update it or try another one. <a href="../">Back</a>';
+  }
+
+  const loader = document.createElement("script");
+  loader.src = "Build/c5c483e606/Web.loader.js";
+  loader.onerror = () => fail("loader missing");
+  loader.onload = () => createUnityInstance(canvas, {
+    dataUrl: "Build/c5c483e606/Web.data.unityweb",
+    frameworkUrl: "Build/c5c483e606/Web.framework.js.unityweb",
+    codeUrl: "Build/c5c483e606/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Tananeen",
+    productName: "Tananeen",
+    productVersion: "1.0",
+    showBanner: (message, type) => { if (type === "error") fail(message); else console.warn(message); }
+  }, p => { bar.value = p; }).then(() => { loading.hidden = true; canvas.focus(); try { sessionStorage.removeItem("retried"); } catch { } }).catch(fail);
+  document.body.append(loader);
+</script>
+</body>
+</html>

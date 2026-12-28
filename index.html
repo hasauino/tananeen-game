@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tananeen · تنانين</title>
+<meta name="description" content="A water-balloon game for one to four dragons on one screen. Play it in your browser.">
+<meta property="og:title" content="Tananeen · تنانين">
+<meta property="og:description" content="A water-balloon game for one to four dragons on one screen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tananeen.umari.dev/">
+<meta property="og:image" content="https://tananeen.umari.dev/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4fc6e0">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/dragons.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="languages" aria-label="Language">
+  <button type="button" data-lang="ar" lang="ar">العربية</button>
+  <button type="button" data-lang="en" lang="en">English</button>
+  <button type="button" data-lang="de" lang="de">Deutsch</button>
+</nav>
+
+<header>
+  <img class="dragons" src="assets/dragons.webp" width="2320" height="720" alt="" data-alt="art">
+  <div class="intro">
+    <h1 data-t="title">Tananeen</h1>
+    <p class="lead" data-t="lead">Four dragons, a pile of water balloons, one screen for everybody.</p>
+    <a class="play" href="play/">
+      <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></span>
+      <span data-t="play">Play in your browser</span>
+    </a>
+    <p class="quiet" data-t="promise">No ads, no account, no data collected.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="get">
+    <h2 id="get" data-t="getTitle">Get the game</h2>
+    <ul class="versions">
+      <li><a data-store="apple"><strong>App Store</strong><span data-t="apple">iPhone, iPad and Apple TV</span><em data-t="soon">Coming soon</em></a></li>
+      <li><a data-store="android"><strong>Google Play</strong><span data-t="android">Android phones and tablets</span><em data-t="soon">Coming soon</em></a></li>
+      <li><a href="play/"><strong data-t="web">Web</strong><span data-t="webNote">Runs in the browser, nothing to install</span><em data-t="now">Play now</em></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="round">
+    <h2 id="round" data-t="roundTitle">How a round goes</h2>
+    <img class="shot" src="assets/game.webp" width="1600" height="900" loading="lazy" alt="" data-alt="shot">
+    <div class="rules">
+      <p data-t="rule1"><b>Drop a balloon and run.</b> It bursts after a moment and splashes in four directions.</p>
+      <p data-t="rule2"><b>Open the crates.</b> Some hide more balloons, a bigger splash, extra speed or a heart.</p>
+      <p data-t="rule3"><b>Out of hearts? Keep playing.</b> You float back in as a bubble and go on dropping balloons.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="who">
+    <h2 id="who" data-t="whoTitle">One to four players</h2>
+    <p class="wide" data-t="who">Everyone shares the same screen, and the computer can take the empty seats. On a keyboard, each dragon has its own keys:</p>
+    <ul class="players">
+      <li><img src="assets/yellow.webp" width="256" height="256" loading="lazy" alt="" data-alt="yellow"><span data-t="keys1">Arrows + Enter</span></li>
+      <li><img src="assets/blue.webp" width="256" height="256" loading="lazy" alt="" data-alt="blue"><span data-t="keys2">WASD + Space</span></li>
+      <li><img src="assets/red.webp" width="256" height="256" loading="lazy" alt="" data-alt="red"><span dir="ltr">IJKL + O</span></li>
+      <li><img src="assets/green.webp" width="256" height="256" loading="lazy" alt="" data-alt="green"><span dir="ltr">TFGH + R</span></li>
+    </ul>
+    <p class="wide" data-t="other">Game controllers and touch work too. On Apple TV, the remote is enough: arrows to move, middle button for a balloon.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="support/" data-t="help">Help</a>
+  <a href="privacy/" data-t="privacy">Privacy</a>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
